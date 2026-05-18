@@ -13,6 +13,8 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 public class UserServiceImp implements UserService {
 
@@ -29,20 +31,20 @@ public class UserServiceImp implements UserService {
     private JwtUtil jwtUtil;
 
     @Override
-    public String registerUser(UserRequest req) {
+    public User registerUser(UserRequest req) {
         User user = new User();
         user.setName(req.getName());
         user.setEmail(req.getEmail());
         user.setPassword(passwordEncoder.encode(req.getPassword()));
         user.setRole(req.getRole());
-        userRepository.save(user);
-        return "user register successful";
+        return userRepository.save(user);
+        //return "user register successful";
     }
 
     @Override
     public String loginUser(LoginRequest req) {
 
-        User user = userRepository.findByName(req.getName());
+        Optional<User> user = userRepository.findByName(req.getName());
 
         if(user == null){
             throw new RuntimeException("user not found");
@@ -57,7 +59,7 @@ public class UserServiceImp implements UserService {
 
         if(    auth.isAuthenticated())
         {
-            return jwtUtil.generateToken(user.getName(),user.getRole());
+            return jwtUtil.generateToken(user.get().getName(),user.get().getRole());
         }
 
      return "user not valid";
