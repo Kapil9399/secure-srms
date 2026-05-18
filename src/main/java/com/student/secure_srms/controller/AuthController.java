@@ -33,10 +33,10 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<String> registerUser(@RequestBody UserRequest req)
+    public ResponseEntity<User> registerUser(@RequestBody UserRequest req)
     {
-        String response = userService.registerUser(req);
-        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+        User res = userService.registerUser(req);
+        return ResponseEntity.  status(HttpStatus.CREATED).body(res);
     }
 
     @PostMapping("/login")
